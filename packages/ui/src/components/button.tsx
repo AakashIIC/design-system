@@ -12,8 +12,9 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        /** Main action. Indigo in Data Vault and VRetail, gold in V-Estate. */
-        default: 'bg-primary text-on-primary hover:bg-primary-hover',
+        /** Main action. Indigo in Data Vault and VRetail, gold in V-Estate. Uses the primary-fill tokens:
+         *  V-Estate fills a deeper gold here so the label can be white. */
+        default: 'bg-primary-fill text-on-primary-fill hover:bg-primary-fill-hover',
         /** Strong but not the brand colour: navy in Data Vault, charcoal in V-Estate. */
         secondary: 'bg-text text-surface hover:bg-text/90',
         /** Neutral bordered button; also the "unselected" half of a toggle group. */

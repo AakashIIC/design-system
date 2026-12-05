@@ -55,8 +55,8 @@ describe('Button', () => {
   it('defaults to the primary variant at 40px', () => {
     render(<Button>Save</Button>);
     const button = screen.getByRole('button', { name: 'Save' });
-    expect(button.className).toContain('bg-primary');
-    expect(button.className).toContain('text-on-primary');
+    expect(button.className).toContain('bg-primary-fill');
+    expect(button.className).toContain('text-on-primary-fill');
     expect(button.className).toContain('h-control-md');
     expect(button.className).toContain('rounded-lg');
   });
@@ -177,7 +177,7 @@ describe('AlertDialog actions (use buttonVariants)', () => {
     );
     await user.click(screen.getByRole('button', { name: 'Delete project' }));
 
-    expect(screen.getByRole('button', { name: 'Delete' }).className).toContain('bg-primary');
+    expect(screen.getByRole('button', { name: 'Delete' }).className).toContain('bg-primary-fill');
     expect(screen.getByRole('button', { name: 'Cancel' }).className).toContain('border-input');
   });
 });

@@ -182,6 +182,7 @@ Use the semantic names, never raw values, so the same component renders correctl
 | Selected / tinted background | `bg-primary-soft` | `--ds-color-primary-soft` |
 | Brand gradient end, secondary purple (decorative, not text) | `to-accent`, `bg-accent` | `--ds-color-accent` |
 | Text on brand fill | `text-on-primary` | `--ds-color-on-primary` |
+| Main button fill, hover and label (V-Estate: deeper gold with white text; other themes: same as primary) | `bg-primary-fill`, `hover:bg-primary-fill-hover`, `text-on-primary-fill` | `--ds-color-primary-fill`, `--ds-color-primary-fill-hover`, `--ds-color-on-primary-fill` |
 | Body text | `text-text` | `--ds-color-text` |
 | Secondary text | `text-text-muted` | `--ds-color-text-muted` |
 | Placeholders only | `placeholder:text-text-subtle` | `--ds-color-text-subtle` |
