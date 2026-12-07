@@ -33,6 +33,13 @@ import {
   SheetTrigger,
 } from '../../src/components/sheet.tsx';
 import { Popover, PopoverContent, PopoverTrigger } from '../../src/components/popover.tsx';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../../src/components/select.tsx';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from '../../src/components/dropdown-menu.tsx';
 import {
   Tooltip,
   TooltipContent,
@@ -379,6 +386,44 @@ describe('stacking (--ds-z-overlay)', () => {
       </Popover>
     );
     expect(screen.getByText('Pop').className).toContain('z-(--ds-z-overlay,100)');
+  });
+
+  // Menus and tooltips open from inside popovers (the date-time picker's time selects), so they share the
+  // popover's layer. On 50 they opened behind it.
+  it('select, dropdown-menu and tooltip share the popover layer, defaulting to 100', () => {
+    const select = render(
+      <Select open value="a">
+        <SelectTrigger aria-label="Pick">
+          <SelectValue />
+        </SelectTrigger>
+        <SelectContent>
+          <SelectItem value="a">Alpha</SelectItem>
+        </SelectContent>
+      </Select>
+    );
+    expect(screen.getByRole('listbox').className).toContain('z-(--ds-z-overlay,100)');
+    select.unmount();
+
+    const menu = render(
+      <DropdownMenu open>
+        <DropdownMenuTrigger>Menu</DropdownMenuTrigger>
+        <DropdownMenuContent>
+          <DropdownMenuItem>Edit</DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+    );
+    expect(screen.getByRole('menu').className).toContain('z-(--ds-z-overlay,100)');
+    menu.unmount();
+
+    render(
+      <TooltipProvider>
+        <Tooltip open>
+          <TooltipTrigger>Hover</TooltipTrigger>
+          <TooltipContent>Tip</TooltipContent>
+        </Tooltip>
+      </TooltipProvider>
+    );
+    expect(screen.getAllByText('Tip')[0].closest('[data-side]')?.className).toContain('z-(--ds-z-overlay,100)');
   });
 });
 

@@ -88,7 +88,8 @@ JavaScript with `'use client'` already on the components that need it.
 
 Everything the package portals to `<body>` (dialog, alert-dialog, sheet, drawer and their backdrops, plus
 popover, tooltip, dropdown-menu and select) takes its `z-index` from `--ds-z-overlay`. By default that's
-`50` (`100` for popovers), shadcn's values. If the app's own fixed chrome (headers, drawers, banners) uses a
+`50` for the modal layers (dialog, alert-dialog, sheet, drawer) and `100` for the floating ones (popover,
+tooltip, dropdown-menu, select), so a select or tooltip opened inside a popover paints on top of it. If the app's own fixed chrome (headers, drawers, banners) uses a
 higher `z-index`, it shows above the dialogs and their backdrop. Set the variable above the app's highest
 chrome layer:
 
